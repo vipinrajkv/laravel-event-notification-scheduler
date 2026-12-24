@@ -25,4 +25,11 @@ class ScheduledNotification extends Model
             'attempts' => 'integer',
         ];
     }
+
+    public function scopePendingAndDue(Builder $query): Builder
+    {
+        return $query
+            ->where('status', 'pending')
+            ->where('scheduled_for', '<=', now());
+    }
 }
